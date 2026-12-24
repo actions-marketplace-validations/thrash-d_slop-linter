@@ -4,7 +4,7 @@ NoSlop/NoSlopCode Vale styles, then prints a ranked report.
 
 Two things a plain `vale <dir>` gets wrong that this handles:
   - Vale 3.22 silently skips .mjs/.cjs/.mts/.cts. This pipes them through
-    stdin as .js/.ts so they get linted.
+    stdin as .js/.ts so they get linted. It also pipes .gd through as .py.
   - It ranks hits by rule and by file so you triage instead of scrolling.
 
 Inside a git repo it lints only files git tracks, so local notes, captures,
@@ -40,7 +40,7 @@ $skipDirs = @(
 
 $prose   = ".md",".txt",".html"
 $code    = ".py",".js",".jsx",".ts",".tsx",".ps1",".psm1",".go",".rs",".rb",".lua",".php"
-$stdin   = @{ ".mjs"="js"; ".cjs"="js"; ".mts"="ts"; ".cts"="ts" }
+$stdin   = @{ ".mjs"="js"; ".cjs"="js"; ".mts"="ts"; ".cts"="ts"; ".gd"="py" }
 $allExt  = $prose + $code + ($stdin.Keys)
 
 $Path = (Resolve-Path -LiteralPath $Path).ProviderPath.TrimEnd('\')
