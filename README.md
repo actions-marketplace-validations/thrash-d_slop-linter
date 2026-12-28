@@ -317,9 +317,17 @@ The same story told straight gets none:
 I was laid off in 2019 and spent six months looking for work. The company I started after that now has 40 employees and sells scheduling software to dental offices.
 ```
 
+## AI-tells rules
+
+`AITells` adds 37 rules from [tbhb/vale-ai-tells](https://github.com/tbhb/vale-ai-tells) to Markdown, text, and HTML: contrast by negation ("No account, no ads, no subscription"), numbered lead-ins ("Three ways to"), shell nouns ("The catch is that"), mic-drop lines, stacked hedges, puffery, and similar. All are at warning level.
+
+The rest of that package stays out. On 45 shipped how-to articles and Store listings it raised 299 alerts, most of them on normal how-to prose (tricolons in step lists, "lands in", capitals after colons). These 37 raised 38 across 25 files, and most of those were real tells. The list of kept rules is the file list in `styles/AITells/`.
+
 ## Credits
 
 The rule categories draw on Wikipedia's [Signs of AI writing](https://en.wikipedia.org/wiki/Wikipedia:Signs_of_AI_writing) page, maintained by WikiProject AI Cleanup. The code-comment rules follow the [Google developer documentation style guide](https://developers.google.com/style), plus the 25-word sentence limit from ASD-STE100.
+
+The `AITells` rules are copied from [vale-ai-tells](https://github.com/tbhb/vale-ai-tells) by Tony Burns, under the MIT License.
 
 Built on [Vale](https://github.com/vale-cli/vale) by Joseph Kato, released under the MIT License. Vale isn't bundled with this repo.
 

@@ -34,7 +34,11 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 CONFIG = ROOT / ".vale.ini"
 VALE = os.environ.get("VALE", "vale")
-DIRTY = {"NoSlop": ROOT / "tests" / "slop-sample.md", "NoSlopCode": ROOT / "tests" / "slop-sample.py"}
+DIRTY = {
+    "NoSlop": ROOT / "tests" / "slop-sample.md",
+    "NoSlopCode": ROOT / "tests" / "slop-sample.py",
+    "AITells": ROOT / "tests" / "aitells-sample.md",
+}
 CLEAN = [ROOT / "tests" / "should-pass.md", ROOT / "tests" / "should-pass.py", ROOT / "tests" / "should-pass.html"]
 LINKEDIN = ROOT / "tests" / "linkedin"
 MIN_HEADER = re.compile(r"<!-- min: (\d+)")

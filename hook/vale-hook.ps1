@@ -44,7 +44,7 @@ if ($LocalConfig) {
         $dir = $parent
     }
 }
-$codeExt = '\.(py|js|jsx|mjs|cjs|ts|tsx|mts|cts|ps1|psm1|go|rs|c|cpp|h|cs|java|rb|lua|php|html)$'
+$codeExt = '\.(py|js|jsx|mjs|cjs|ts|tsx|mts|cts|ps1|psm1|go|rs|c|cpp|h|cs|java|rb|lua|php|html|gd)$'
 $skipDirs = '[\\/](\.git|\.devkit|node_modules|githubs|dist|build|vendor|\.venv|venv|__pycache__)[\\/]'
 
 function Send-Hits($label, $hits) {
@@ -95,8 +95,9 @@ if ($isCode) {
     # Temp file with the same extension so Vale picks the right comment grammar.
     # UTF-8 without BOM so em dashes survive Windows PowerShell 5.1.
     # Vale 3.22 skips .mjs/.cjs/.mts/.cts even with [formats]; lint them as .js/.ts.
+    # It has no GDScript grammar; # and ## comments read the same as Python's.
     $ext = [IO.Path]::GetExtension($path).ToLower()
-    $ext = @{ '.mjs' = '.js'; '.cjs' = '.js'; '.mts' = '.ts'; '.cts' = '.ts' }[$ext], $ext | Where-Object { $_ } | Select-Object -First 1
+    $ext = @{ '.mjs' = '.js'; '.cjs' = '.js'; '.mts' = '.ts'; '.cts' = '.ts'; '.gd' = '.py' }[$ext], $ext | Where-Object { $_ } | Select-Object -First 1
     $tmp = Join-Path ([IO.Path]::GetTempPath()) ("vale-hook-" + [guid]::NewGuid().ToString('N') + $ext)
     [IO.File]::WriteAllText($tmp, ($parts -join "`n"), (New-Object Text.UTF8Encoding $false))
     try {
